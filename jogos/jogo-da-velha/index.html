@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Velha</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="/" class="back-button">&larr; Voltar ao Menu</a>
+        <h1>Jogo da Velha</h1>
+    </header>
+
+    <main>
+        <div class="scoreboard">
+            <div class="score" id="score-x">
+                <span class="player">Jogador X</span>
+                <span class="points" data-score="x">0</span>
+            </div>
+            <div class="score" id="score-draw">
+                <span class="player">Empates</span>
+                <span class="points" data-score="draw">0</span>
+            </div>
+            <div class="score" id="score-o">
+                <span class="player">Jogador O</span>
+                <span class="points" data-score="o">0</span>
+            </div>
+        </div>
+
+        <div id="board" class="board">
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+            <div class="cell" data-cell></div>
+        </div>
+        
+        <div class="status-area">
+            <p id="statusText">É a vez do Jogador X</p>
+            <button id="restartButton" class="hidden">Jogar Novamente</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

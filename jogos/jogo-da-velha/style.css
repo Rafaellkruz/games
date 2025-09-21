@@ -1,0 +1,166 @@
+/* Estilos Gerais */
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --background-color: #ecf0f1;
+    --board-bg: #fff;
+    --cell-border: #bdc3c7;
+    --x-color: #e74c3c;
+    --o-color: #f1c40f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--background-color);
+    color: var(--secondary-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+header {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: 1.8rem;
+}
+
+.back-button {
+    position: absolute;
+    left: 0;
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Placar */
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 1.5rem;
+    background-color: var(--board-bg);
+    padding: 0.8rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.score {
+    text-align: center;
+}
+
+.player {
+    font-size: 0.9rem;
+    display: block;
+}
+
+.points {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+#score-x .points { color: var(--x-color); }
+#score-o .points { color: var(--o-color); }
+
+/* Tabuleiro */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    width: 90vw;
+    height: 90vw;
+    max-width: 400px;
+    max-height: 400px;
+    gap: 10px;
+    background-color: var(--secondary-color);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.cell {
+    background-color: var(--board-bg);
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.cell.x::before, .cell.o::before {
+    line-height: 1;
+}
+
+.cell.x { color: var(--x-color); }
+.cell.o { color: var(--o-color); }
+
+.cell.x::before { content: 'X'; }
+.cell.o::before { content: 'O'; }
+
+/* Bloqueia cliques em células preenchidas ou quando o jogo acaba */
+.cell:not(.x):not(.o):hover {
+    background-color: #f9f9f9;
+}
+.board.game-over .cell:not(.x):not(.o) {
+    cursor: not-allowed;
+}
+
+
+/* Área de Status e Botão */
+.status-area {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+#statusText {
+    font-size: 1.2rem;
+    font-weight: bold;
+    min-height: 2rem;
+}
+
+#restartButton {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.2s;
+}
+
+#restartButton:hover {
+    background-color: #2980b9;
+}
+
+.hidden {
+    display: none;
+}
